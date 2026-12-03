@@ -1,0 +1,76 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+<style>
+.profile-page {
+    direction: rtl;
+    background: #061a30;
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+    font-family: Tahoma;
+}
+.profile-box {
+    max-width: 700px;
+    margin: auto;
+}
+.profile-header {
+    text-align: center;
+    padding: 30px;
+    background: #102b46;
+    border-radius: 18px;
+}
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #18b6b0;
+    color: white;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+.profile-menu {
+    margin-top: 20px;
+    background: #102b46;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.profile-item {
+    display: block;
+    padding: 19px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid #29435b;
+    font-size: 15px;
+}
+.profile-item:last-child {
+    border: none;
+}
+.profile-item:hover {
+    background: #183c59;
+}
+</style>
+
+<div class="profile-page">
+    <div class="profile-box">
+
+        <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <h2>پروفایل کاربری</h2>
+            <p>به دیدبان خوش آمدید</p>
+        </div>
+
+        <div class="profile-menu">
+            <a href="#" class="profile-item"> اطلاعات حساب کاربری</a>
+            <a href="/products/favorites/" class="profile-item">♡ علاقه‌مندی‌ها</a>
+            <a href="#" class="profile-item">📢 آگهی‌های من</a>
+            <a href="#" class="profile-item">⚙️ تنظیمات حساب</a>
+            <a href="#" class="profile-item">☎️ پشتیبانی</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

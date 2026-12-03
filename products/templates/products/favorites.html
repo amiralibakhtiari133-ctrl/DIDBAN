@@ -1,0 +1,36 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+<div class="favorites-page">
+    <h2>❤️ علاقه‌مندی‌های من</h2>
+
+    {% if products %}
+        <div class="favorites-list">
+            {% for product in products %}
+                <div class="favorite-card">
+                    <h3>{{ product }}</h3>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>هنوز آگهی‌ای به علاقه‌مندی‌ها اضافه نکرده‌اید.</p>
+    {% endif %}
+</div>
+
+<style>
+.favorites-page {
+    direction: rtl;
+    padding: 25px;
+    color: white;
+    background: #061a30;
+    min-height: 80vh;
+}
+.favorite-card {
+    background: white;
+    color: #111;
+    padding: 18px;
+    margin: 12px 0;
+    border-radius: 12px;
+}
+</style>
+{% endblock %}

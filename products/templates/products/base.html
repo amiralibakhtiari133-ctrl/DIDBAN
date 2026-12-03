@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیدبان | DIDBAN</title>
+
+    <style>
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #0b1930;
+            border-top: 1px solid rgba(70, 210, 230, 0.25);
+            padding: 12px 5px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #b6c6d9;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .nav-item span {
+            font-size: 24px;
+        }
+
+        .nav-item small {
+            font-size: 11px;
+        }
+
+        .nav-item.active {
+            color: #50d8e8;
+        }
+
+        body {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+
+{% block content %}
+{% endblock %}
+
+<nav class="bottom-nav">
+
+    <a href="/" class="nav-item">
+        <span>⌂</span>
+        <small>صفحه اصلی</small>
+    </a>
+
+    <a href="/products/search/" class="nav-item">
+        <span>⌕</span>
+        <small>جستجو</small>
+    </a>
+
+    <a href="/products/category/" class="nav-item">
+        <span>☷</span>
+        <small>دسته‌بندی</small>
+    </a>
+
+    <a href="/products/profile/" class="nav-item">
+        <span>♙</span>
+        <small>پروفایل</small>
+    </a>
+
+</nav>
+
+</body>
+</html>

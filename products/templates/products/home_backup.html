@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیدبان | خرید هوشمند</title>
+
+    <style>
+        
+</style>
+/* ===== DIDBAN | Main Design ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, sans-serif;
+    background: #f3f6fa;
+    color: #172b45;
+}
+
+/* Header */
+header {
+    background: #ffffff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    color: #12345a;
+}
+
+.login {
+    background: #12345a;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+/* Hero */
+.hero {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #102b4c, #087e91);
+    border-radius: 25px;
+    color: white;
+    box-shadow: 0 15px 35px rgba(18, 52, 90, 0.12);
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #e1f3f7;
+    font-size: 16px;
+}
+
+.search {
+    width: 90%;
+    max-width: 650px;
+    padding: 18px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    margin-top: 22px;
+    outline: none;
+}
+/* Main Content */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 21px;
+    color: #12345a;
+    margin-top: 35px;
+    margin-bottom: 18px;
+}
+
+/* Categories */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.category {
+    background: white;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 18px;
+    font-weight: bold;
+    border: 1px solid #e8edf4;
+    transition: 0.25s;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 35, 65, 0.07);
+}
+
+/* Sections */
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 18px;
+    border: 1px solid #e8edf4;
+}
+
+.empty {
+    color: #8291a5;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 28px;
+    margin-top: 35px;
+    background: #102b4c;
+    color: #cbd5e1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .hero {
+        margin: 18px 12px;
+        padding: 45px 15px;
+        border-radius: 20px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        padding: 23px;
+    }
+
+    .container {
+        padding: 18px 15px;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">دیدبان</div>
+    <a class="login" href="/admin/">ورود</a>
+</header>
+
+<section class="hero">
+    <h1>خرید هوشمند، انتخاب بهتر</h1>
+    <p>بهترین قیمت‌ها را در نزدیک‌ترین فروشگاه‌ها پیدا کن.</p>
+    <input class="search" type="text"
+           placeholder="چی می‌خوای پیدا کنی؟">
+</section>
+
+<main class="container">
+
+    <h2>دسته‌بندی محصولات</h2>
+
+    <div class="categories">
+        <div class="category">📱 موبایل و الکترونیک</div>
+        <div class="category">👕 پوشاک</div>
+        <div class="category">🏠 لوازم خانه</div>
+    </div>
+
+    <h2>بهترین قیمت‌های نزدیک شما</h2>
+    <div class="section">
+        <p class="empty">به‌زودی بهترین قیمت‌ها نمایش داده می‌شوند.</p>
+    </div>
+
+    <h2>فروشگاه‌های تأییدشده</h2>
+    <div class="section">
+        <p class="empty">فروشگاه‌های تأییدشده دیدبان به‌زودی معرفی می‌شوند.</p>
+    </div>
+
+    <h2>پیشنهادهای هوشمند دیدبان</h2>
+    <div class="section">
+        <p class="empty">پیشنهادهای ویژه به‌زودی اینجا قرار می‌گیرند.</p>
+    </div>
+
+</main>
+
+<footer>
+.hero {
+        margin: 18px 12px;
+        padding: 45px 15px;
+        border-radius: 20px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category {
+        padding: 23px;
+    }
+
+    .container {
+        padding: 18px 15px;
+    }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیدبان | محصولات</title>
+
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background: #f3f6fa;
+            margin: 0;
+            color: #172b4d;
+        }
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .products {
+            background: white;
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #087e91;
+        }
+        .favorite-form {
+    display: inline-block;
+    margin: 10px 0;
+}
+
+.favorite-btn {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+    color: #777;
+    cursor: pointer;
+}
+
+.favorite-btn.active {
+    color: red;
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>دیدبان</h1>
+    <p>خرید هوشمند، انتخاب بهتر</p>
+</header>
+
+<div class="container">
+
+    <input class="search" type="text"
+           placeholder="چی می‌خوای پیدا کنی؟">
+
+    <div class="products">
+        <h2>محصولات دیدبان</h2>
+
+        {% for product in products %}
+    <h3>{{ product.name }}</h3>
+    <p>قیمت: {{ product.price }} تومان</p>
+    <p>{{ product.description }}</p>
+
+    <form method="POST" action="{% url 'toggle_favorite' product.id %}">
+        {% csrf_token %}
+
+        <button type="submit"
+        class="favorite-btn {% if product.id|stringformat:'s' in favorites %}active{% endif %}">
+            {% if product.id|stringformat:'s' in favorites %}
+                ♥
+            {% else %}
+                ♡
+            {% endif %}
+        </button>
+    </form>
+
+{% empty %}
+    <p>هنوز محصولی ثبت نشده است.</p>
+{% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

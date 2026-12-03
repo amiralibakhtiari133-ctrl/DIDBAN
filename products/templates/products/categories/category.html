@@ -1,0 +1,327 @@
+{% extends 'products/base.html' %}
+{% block content %}
+<style>
+
+.category-card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row-reverse !important;
+
+    height: 85px !important;
+    min-height: 85px !important;
+
+    background: #ffffff !important;
+    border: 1px solid #d5e8ed !important;
+    border-radius: 17px !important;
+
+    padding: 12px !important;
+    box-sizing: border-box !important;
+
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
+}
+
+.category-card-title {
+    color: #172b43 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.category-card-arrow {
+    color: #16bfb4 !important;
+    font-size: 22px !important;
+    font-weight: bold !important;
+}
+
+</style>
+<style>
+html, body {
+    background: #061a30 !important;
+    background-color: #061a30 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: Tahoma, sans-serif !important;
+}
+
+a.category-card {
+    min-height: 125px !important;
+    background: #f5faff !important;
+    background-color: #f5faff !important;
+    border: 2px solid #24d9ed !important;
+    border-radius: 23px !important;
+    box-shadow: 0 0 12px rgba(0, 220, 255, 0.55) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px !important;
+    text-decoration: none !important;
+    color: #102943 !important;
+    overflow: hidden !important;
+}
+
+.category-card-title {
+    color: #102943 !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    line-height: 1.8 !important;
+    flex: 1 !important;
+}
+
+.category-card-arrow {
+    color: #102943 !important;
+    font-size: 27px !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+}
+
+.category-card:active {
+    transform: scale(0.97);
+}
+
+    a.category-card {
+        min-height: 110px !important;
+        padding: 9px !important;
+    }
+
+    .category-card-title {
+        font-size: 13px !important;
+    }
+}
+
+.category-card {
+    height: 120px !important;
+    min-height: 120px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: #f5faff !important;
+    border: 2px solid #22d8ed !important;
+    border-radius: 20px !important;
+    box-shadow: 0 0 12px rgba(0,220,255,.4) !important;
+    text-decoration: none !important;
+    overflow: hidden !important;
+}
+.category-card-title {
+    flex: 1 !important;
+    color: #102943 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+
+.category-card-arrow {
+    color: #102943 !important;
+    font-size: 25px !important;
+    flex-shrink: 0 !important;
+}
+
+.category-page {
+    background: #061a30 !important;
+    min-height: 100vh !important;
+}
+
+@media (max-width: 400px) {
+    .category-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px 4px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    direction: rtl !important;
+}
+
+    .category-card-title {
+        font-size: 12px !important;
+    }
+}
+
+.category-card {
+    height: 120px !important;
+    min-height: 105px !important;
+    width: 100% !important;
+    max-width: 700px !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    background: #f5faff !important;
+    border: 2px solid #22d8ed !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 12px rgba(0,220,255,.4) !important;
+
+    text-decoration: none !important;
+    overflow: hidden !important;
+}
+
+.category-card-title {
+    font-size: 17px !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    line-height: 1.8 !important;
+    color: #102943 !important;
+}
+
+.category-card {
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+</style>
+<!-- هدر صفحه دسته بندی -->
+<div style="width:100%; box-sizing:border-box; padding:24px 18px; direction:rtl; background:linear-gradient(145deg,#101d36,#182c4b); border-radius:0 0 24px 24px;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+
+        <div style="color:#ffffff; font-size:24px; font-weight:900;">
+            دیدبان
+            <span style="color:#22d3c5; font-size:13px; letter-spacing:2px;">DIDBAN</span>
+        </div>
+
+        <div style="width:42px;height:42px;background:#1f3656;border:1px solid #26d6c6;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#27d7c7;font-weight:bold;font-size:23px;">
+            D
+        </div>
+
+    </div>
+
+    <div style="margin-top:30px;">
+
+        <h1 style="color:#ffffff;font-size:25px;font-weight:900;margin:0;">
+            دسته‌بندی‌ها
+        </h1>
+
+        <p style="color:#b9c9dc;font-size:13px;margin-top:10px;">
+            انتخاب کنید در چه دسته‌ای جستجو کنید
+        </p>
+
+    </div>
+
+    <div style="height:3px;width:55px;background:#22d3c5;border-radius:10px;margin-top:18px;"></div>
+
+</div>
+<!-- 2 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                لپ‌تاپ و کامپیوتر
+            </h2>
+        </a>
+
+        <!-- 3 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                مد و پوشاک
+            </h2>
+        </a>
+
+        <!-- 4 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                زیبایی و بهداشت
+            </h2>
+        </a>
+
+        <!-- 5 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                سلامت و پزشکی
+            </h2>
+        </a>
+
+        <!-- 6 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                لوازم خانگی
+            </h2>
+        </a>
+
+        <!-- 7 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                هایپر مارکت
+            </h2>
+        </a>
+
+        <!-- 8 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                خودرو و سایر وسایل نقلیه
+            </h2>
+        </a>
+
+        <!-- 9 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                ابزارآلات
+            </h2>
+        </a>
+
+        <!-- 10 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                تجهیزات ساختمان
+            </h2>
+        </a>
+
+        <!-- 11 -->
+        <a href="#" class="category-card">
+            <span class="category-card-arrow">‹</span>
+            <h2 class="category-card-title">
+                تجهیزات صنعتی
+            </h2>
+        </a>
+
+        <!-- 12 -->
+        <a href="#" class="category-card other">
+
+            <span class="category-card-arrow">‹</span>
+
+            <h2 class="category-card-title">
+                سایر دسته‌ها
+            </h2>
+
+            <div class="other-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </a>
+
+    </main>
+
+    <div class="category-footer-text">
+        دیدبان | اول مقایسه کن، بعد خرید کن
+    </div>
+
+</div>
+
+<!-- نوار پایین فعلی دیدبان -->
+{% include 'products/bottom_nav.html' %}
+
+{% endblock %}

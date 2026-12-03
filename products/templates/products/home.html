@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دیدبان | مقایسه هوشمند خرید</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            background: #071426;
+            color: #ffffff;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* DIDBAN HEADER */
+
+.main-header {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(8, 25, 47, 0.96);
+    border-bottom: 1px solid rgba(32, 216, 213, 0.2);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.25);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+}
+
+.brand-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+.brand-text strong {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.brand-text span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #20D8D5;
+    direction: ltr;
+}
+
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-menu a {
+    color: #d5e2f0;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.header-menu a:hover {
+    color: #20D8D5;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-login {
+    border: 1px solid #20D8D5;
+    background: transparent;
+    color: #20D8D5;
+    padding: 11px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.header-cart {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(32, 216, 213, 0.12);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .main-header {
+        flex-wrap: wrap;
+    }
+
+    .header-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+}
+        /* DIDBAN HERO SECTION */
+
+.hero-section {
+    min-height: 570px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(0, 190, 210, 0.16), transparent 55%),
+        linear-gradient(135deg, #071426, #0b2340 55%, #061323);
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px;
+    border: 1px solid rgba(32, 216, 213, 0.35);
+    border-radius: 30px;
+    color: #62e8e2;
+    background: rgba(32, 216, 213, 0.08);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #20D8D5;
+    box-shadow: 0 0 12px #20D8D5;
+}
+
+.hero-content h1 {
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1.7;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #20D8D5;
+    text-shadow: 0 0 25px rgba(32, 216, 213, 0.3);
+}
+.hero-description {
+    color: #b6c8dc;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.hero-search {
+    max-width: 700px;
+    min-height: 70px;
+    margin: 0 auto;
+    padding: 9px 12px 9px 9px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 2px solid rgba(32, 216, 213, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 0 35px rgba(32, 216, 213, 0.16);
+}
+
+.search-icon {
+    color: #087e89;
+    font-size: 30px;
+    padding: 0 8px;
+}
+
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #172b45;
+    font-size: 15px;
+}
+
+.hero-search input::placeholder {
+    color: #8292a5;
+}
+
+.hero-search button {
+    border: none;
+    border-radius: 11px;
+    padding: 15px 25px;
+    background: #08bfc0;
+    color: #061a2b;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hero-stats strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.hero-stats span {
+    color: #91a9c2;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        padding: 65px 5%;
+        min-height: 500px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-search {
+        min-height: 60px;
+    }
+
+    .hero-search button {
+        padding: 12px 15px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+}
+        /* DIDBAN CATEGORIES */
+
+.categories-section {
+    padding: 65px 7%;
+    background: #091a30;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.section-heading span {
+    color: #20D8D5;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.section-heading a {
+    color: #20D8D5;
+    font-size: 13px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.category-card {
+    min-height: 165px;
+    padding: 22px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(145deg, #102944, #0c2038);
+    border: 1px solid rgba(32, 216, 213, 0.13);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: #20D8D5;
+    box-shadow: 0 8px 25px rgba(32, 216, 213, 0.12);
+}
+
+.category-icon {
+    font-size: 35px;
+}
+
+.category-card strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.category-card small {
+    color: #91a9c2;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .categories-section {
+        padding: 45px 5%;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card {
+        min-height: 140px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+        /* DIDBAN VERIFIED SHOPS */
+
+.shops-section {
+    padding: 65px 7%;
+    background: #071426;
+}
+
+.shops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.shop-card {
+    min-height: 125px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(145deg, #102944, #0b2038);
+    border: 1px solid rgba(32, 216, 213, 0.15);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.shop-card:hover {
+    border-color: #20D8D5;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(32, 216, 213, 0.1);
+}
+
+.shop-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 216, 213, 0.1);
+    border-radius: 13px;
+    font-size: 27px;
+}
+
+.shop-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.shop-info strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.shop-info span {
+    color: #9bb0c6;
+    font-size: 12px;
+}
+
+.shop-info small {
+    color: #20D8D5;
+    font-size: 11px;
+}
+
+.shop-arrow {
+    color: #20D8D5;
+    font-size: 22px;
+}
+
+@media (max-width: 850px) {
+    .shops-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .shops-section {
+        padding: 45px 5%;
+    }
+
+    .shops-grid {
+        grid-template-columns: 1fr;
+    }
+}
+        /* DIDBAN SPECIAL OFFERS */
+
+.offers-section {
+    padding: 65px 7%;
+    background: #091a30;
+}
+
+.offers-grid .product-image {
+    height: 110px;
+    font-size: 55px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+}
+
+.offers-grid .product-card {
+    flex: 0 0 240px;
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 16px;
+    border-radius: 22px;
+    border: 1px solid #e6edf5;
+    box-shadow: 0 6px 20px rgba(16, 41, 68, 0.08);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offers-grid .product-card h3,
+.offers-grid .product-card p,
+.offers-grid .product-card .product-price,
+.offers-grid .product-card .product-price strong,
+.offers-grid .product-card .product-price span,
+.offers-grid .product-card button {
+    color: #000000 !important;
+}
+
+.offers-grid .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(16, 41, 68, 0.12);
+    border-color: #20D8D5;
+}
+
+.product-card 
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #20D8D5;
+    box-shadow: 0 10px 30px rgba(32, 216, 213, 0.12);
+}
+
+.product-image {
+    height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 216, 213, 0.07);
+    border-radius: 13px;
+    font-size: 75px;
+    margin-bottom: 18px;
+}
+
+.product-label {
+    display: inline-block;
+    padding: 6px 11px;
+    background: rgba(32, 216, 213, 0.12);
+    color: #20D8D5;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.product-card h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.product-card p {
+    color: #91a9c2;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.product-price strong {
+    color: #20D8D5;
+    font-size: 19px;
+}
+
+.product-price span {
+    color: #a7bacd;
+    font-size: 12px;
+}
+
+.product-card button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #20D8D5;
+    border-radius: 10px;
+    background: transparent;
+    color: #20D8D5;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-card button:hover {
+    background: #20D8D5;
+    color: #071426;
+}
+
+@media (max-width: 850px) {
+    .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .offers-section {
+        padding: 45px 5%;
+    }
+
+    .offers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+        .offers-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 18px;
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    direction: rtl;
+    width: 100%;
+}
+        /* DIDBAN BENEFITS */
+
+.benefits-section {
+    padding: 45px 7%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    background: linear-gradient(135deg, #0b2038, #102944);
+    border-top: 1px solid rgba(32, 216, 213, 0.15);
+    border-bottom: 1px solid rgba(32, 216, 213, 0.15);
+}
+
+.benefit-item {
+    padding: 22px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.benefit-item > span {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(32, 216, 213, 0.1);
+    border: 1px solid rgba(32, 216, 213, 0.25);
+    border-radius: 16px;
+    font-size: 27px;
+}
+
+.benefit-item strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.benefit-item p {
+    color: #91a9c2;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+@media (max-width: 750px) {
+    .benefits-section {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 5%;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .benefit-item {
+        padding: 15px 5px;
+    }
+
+    .benefit-item strong {
+        font-size: 13px;
+    }
+}
+        /* DIDBAN FOOTER */
+
+.main-footer {
+    padding: 55px 7% 20px;
+    background: #050f1d;
+    border-top: 1px solid rgba(32, 216, 213, 0.2);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 40px;
+}
+
+.footer-brand h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer-brand h2 span {
+    color: #20D8D5;
+    font-size: 13px;
+    direction: ltr;
+}
+
+.footer-brand p {
+    max-width: 350px;
+    color: #91a9c2;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-links h3 {
+    color: #20D8D5;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.footer-links a {
+    color: #a9bacd;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #20D8D5;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #71869e;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .main-footer {
+        padding: 40px 5% 20px;
+    }
+}
+        /* DIDBAN CITY BACKGROUND */
+
+.city-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.city-glow {
+    position: absolute;
+    width: 650px;
+    height: 350px;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        ellipse,
+        rgba(0, 210, 255, 0.25),
+        rgba(0, 100, 220, 0.10) 45%,
+        transparent 75%
+    );
+    filter: blur(25px);
+}
+
+.city-skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    opacity: 0.85;
+}
+
+.building {
+    position: relative;
+    flex: 1;
+    max-width: 150px;
+    background: linear-gradient(
+        180deg,
+        #102e50,
+        #071629
+    );
+    border-top: 2px solid rgba(32, 216, 213, 0.45);
+    box-shadow: 0 0 25px rgba(0, 170, 255, 0.12);
+}
+
+.building::before {
+    content: "";
+    position: absolute;
+    inset: 12px 8px 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 12px,
+        rgba(32, 216, 213, 0.22) 13px 15px,
+        transparent 16px 25px
+    ),
+    repeating-linear-gradient(
+        0deg,
+        transparent 0 18px,
+        rgba(32, 216, 213, 0.18) 19px 21px,
+        transparent 22px 30px
+    );
+}
+
+.building-one { height: 45%; }
+.building-two { height: 72%; }
+.building-three { height: 55%; }
+.building-four { height: 90%; }
+.building-five { height: 62%; }
+.building-six { height: 78%; }
+.building-seven { height: 48%; }
+
+.city-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 20, 38, 0.05) 0%,
+        rgba(7, 20, 38, 0.15) 45%,
+        #071426 100%
+    );
+}
+/* CITY LIGHTING FIX */
+
+.city-skyline {
+    opacity: 1;
+    height: 72%;
+}
+
+.building {
+    background: linear-gradient(
+        180deg,
+        #1b4770,
+        #102b4b 65%,
+        #091b32
+    );
+    border-top: 2px solid rgba(32, 216, 213, 0.8);
+    box-shadow: 0 0 30px rgba(0, 170, 255, 0.25);
+}
+
+.building::before {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 12px,
+            rgba(50, 230, 255, 0.5) 13px 15px,
+            transparent 16px 25px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 18px,
+            rgba(50, 230, 255, 0.4) 19px 21px,
+            transparent 22px 30px
+        );
+    filter: drop-shadow(0 0 5px rgba(0, 220, 255, 0.6));
+}
+
+.city-glow {
+    opacity: 1;
+    background: radial-gradient(
+        ellipse,
+        rgba(0, 220, 255, 0.38),
+        rgba(0, 100, 255, 0.18) 50%,
+        transparent 78%
+    );
+}
+
+.city-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(7, 20, 38, 0.02) 0%,
+        rgba(7, 20, 38, 0.12) 55%,
+        rgba(7, 20, 38, 0.55) 100%
+    );
+}
+/* FIX CITY POSITION */
+
+.city-skyline {
+    height: 42%;
+    opacity: 0.65;
+}
+
+.city-overlay {
+    background: linear-gradient(
+        180deg,
+        #071426 0%,
+        rgba(7, 20, 38, 0.85) 35%,
+        rgba(7, 20, 38, 0.25) 75%,
+        #071426 100%
+    );
+}
+
+.hero-content h1 {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.65);
+}
+/* DIDBAN LIGHT CATEGORY CARDS */
+
+.category-card {
+    background: #f3f7fc;
+    border: 1px solid #dce7f1;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.category-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dff9f7;
+    border-radius: 17px;
+    font-size: 34px;
+}
+
+.category-card strong {
+    color: #102944;
+}
+
+.category-card small {
+    color: #71849a;
+}
+
+.category-card:hover {
+    background: #ffffff;
+    border-color: #20D8D5;
+    box-shadow: 0 10px 28px rgba(32, 216, 213, 0.18);
+}
+/* CATEGORY PHOTO DESIGN */
+
+.category-photo {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-photo {
+    transform: scale(1.07);
+}
+
+.category-card {
+    overflow: hidden;
+    gap: 14px;
+    padding: 18px 12px;
+}
+.offers-grid .product-label {
+    color: #e53935 !important;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div id="app">
+<header class="main-header">
+
+    <div class="header-right">
+        <a href="/" class="brand">
+
+            <div class="brand-logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12 H53 C78 12 91 29 91 50 C91 73 76 88 53 88 H22 Z"
+                          fill="none"
+                          stroke="#20D8D5"
+                          stroke-width="12"
+                          stroke-linejoin="round"/>
+
+                    <path d="M43 50 L57 64 L84 32"
+                          fill="none"
+                          stroke="#20D8D5"
+                          stroke-width="11"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <strong>دیدبان</strong>
+                <span>DIDBAN</span>
+            </div>
+
+        </a>
+    </div>
+
+    <nav class="header-menu">
+        <a href="/">صفحه اصلی</a>
+        <a href="#categories">دسته‌بندی‌ها</a>
+        <a href="#shops">فروشگاه‌ها</a>
+        <a href="#offers">پیشنهادهای ویژه</a>
+    </nav>
+
+    <div class="header-left">
+        <button class="header-login">ورود / ثبت‌نام</button>
+
+        <button class="header-cart" aria-label="سبد خرید">
+            🛒
+        </button>
+    </div>
+
+</header>
+        <main class="hero-section">
+            <div class="city-background">
+    <div class="city-glow"></div>
+
+    <div class="city-skyline">
+        <div class="building building-one"></div>
+        <div class="building building-two"></div>
+        <div class="building building-three"></div>
+        <div class="building building-four"></div>
+        <div class="building building-five"></div>
+        <div class="building building-six"></div>
+        <div class="building building-seven"></div>
+    </div>
+
+    <div class="city-overlay"></div>
+</div>
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <span class="hero-dot"></span>
+            خرید هوشمند، انتخاب مطمئن
+        </div>
+
+        <h1>
+            قبل از خرید،
+            <span>هوشمندانه مقایسه کن</span>
+        </h1>
+
+        <p class="hero-description">
+            بهترین قیمت‌ها و معتبرترین فروشگاه‌ها را پیدا کن.
+            با دیدبان، آگاهانه‌تر خرید کن.
+        </p>
+
+        <div class="hero-search">
+            <span class="search-icon">⌕</span>
+            <input type="text" placeholder="دنبال چی هستی؟">
+            <button type="button">جست‌وجو</button>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>قیمت بهتر</strong>
+                <span>مقایسه هوشمند</span>
+            </div>
+
+            <div>
+                <strong>فروشگاه معتبر</strong>
+                <span>خرید مطمئن</span>
+            </div>
+
+            <div>
+                <strong>انتخاب سریع</strong>
+                <span>صرفه‌جویی در زمان</span>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+        <section class="categories-section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <span>دسته‌بندی محصولات</span>
+            <h2>چی می‌خوای پیدا کنی؟</h2>
+        </div>
+
+        <a href="#">مشاهده همه ←</a>
+    </div>
+
+    <div class="categories-grid">
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/phone_separate.jpg" alt="موبایل">
+            <strong>موبایل</strong>
+            <small>گوشی و تبلت</small>
+        </a>
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/laptop_separate.jpg" alt="لپ‌تاپ">
+            <strong>لپ‌تاپ</strong>
+            <small>کامپیوتر و تجهیزات</small>
+        </a>
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/file_00000000e37881f4bc47e8c795ae8eca.jpg" alt="پوشاک">
+            <strong>پوشاک</strong>
+            <small>لباس و مد</small>
+        </a>
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/file_00000000179881f496724d166953032c.jpg" alt="خانه و آشپزخانه">
+            <strong>خانه و آشپزخانه</strong>
+            <small>لوازم منزل</small>
+        </a>
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/file_00000000e86c81f48f856b31fe07da80.jpg" alt="لوازم دیجیتال">
+            <strong>لوازم دیجیتال</strong>
+            <small>هدفون و لوازم جانبی</small>
+        </a>
+
+        <a href="#" class="category-card">
+            <img class="category-photo" src="/static/products/categories/file_00000000c73081f4b7b8af7089ac3dec.jpg" alt="ساعت">
+            <strong>ساعت</strong>
+            <small>ساعت هوشمند و معمولی</small>
+        </a>
+
+    </div>
+
+</section>
+        <section class="shops-section" id="shops">
+
+    <div class="section-heading">
+        <div>
+            <span>انتخاب مطمئن</span>
+            <h2>فروشگاه‌های تأییدشده</h2>
+        </div>
+
+        <a href="#">مشاهده همه ←</a>
+    </div>
+
+    <div class="shops-grid">
+
+        <div class="shop-card">
+            <div class="shop-icon"></div>
+            <div class="shop-info">
+                <strong>فروشگاه دیجیتال پلاس</strong>
+                <span>موبایل و لوازم دیجیتال</span>
+                <small>✔ فروشگاه تأییدشده</small>
+            </div>
+            <div class="shop-arrow">←</div>
+        </div>
+
+        <div class="shop-card">
+            <div class="shop-icon"></div>
+            <div class="shop-info">
+                <strong>مرکز تکنولوژی</strong>
+                <span>لپ‌تاپ و کامپیوتر</span>
+                <small>✔ فروشگاه تأییدشده</small>
+            </div>
+            <div class="shop-arrow">←</div>
+        </div>
+
+        <div class="shop-card">
+            <div class="shop-icon"></div>
+            <div class="shop-info">
+                <strong>پوشاک مدرن</strong>
+                <span>لباس و پوشاک</span>
+                <small>✔ فروشگاه تأییدشده</small>
+            </div>
+            <div class="shop-arrow">←</div>
+        </div>
+
+    </div>
+
+</section>
+        <section class="offers-section" id="offers">
+
+    <div class="section-heading">
+        <div>
+            <span>فرصت‌های خرید</span>
+            <h2>پیشنهادهای ویژه</h2>
+        </div>
+
+        <a href="#">مشاهده همه ←</a>
+    </div>
+
+    <div class="offers-grid">
+
+        <div class="product-card">
+            <div class="product-image"></div>
+            <span class="product-label">پیشنهاد ویژه</span>
+            <h3>گوشی هوشمند سامسونگ</h3>
+            <p>حافظه ۲۵۶ گیگابایت</p>
+            <div class="product-price">
+                <strong>۲۵,۹۰۰,۰۰۰</strong>
+                <span>تومان</span>
+            </div>
+            <button type="button">مشاهده و مقایسه</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"></div>
+            <span class="product-label">قیمت مناسب</span>
+            <h3>لپ‌تاپ ایسوس</h3>
+            <p>مناسب کار و استفاده روزمره</p>
+            <div class="product-price">
+                <strong>۳۸,۵۰۰,۰۰۰</strong>
+                <span>تومان</span>
+            </div>
+            <button type="button">مشاهده و مقایسه</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image"></div>
+            <span class="product-label">انتخاب محبوب</span>
+            <h3>هدفون بی‌سیم</h3>
+            <p>اتصال بلوتوث و کیفیت بالا</p>
+            <div class="product-price">
+                <strong>۲,۴۵۰,۰۰۰</strong>
+                <span>تومان</span>
+            </div>
+            <button type="button">مشاهده و مقایسه</button>
+        </div>
+
+    </div>
+
+</section>
+        <section class="benefits-section">
+
+    <div class="benefit-item">
+        <span>🛡️</span>
+        <strong>فروشگاه‌های معتبر</strong>
+        <p>بررسی و تأیید اطلاعات فروشگاه‌ها</p>
+    </div>
+
+    <div class="benefit-item">
+        <span>⚖️</span>
+        <strong>مقایسه هوشمند قیمت</strong>
+        <p>بررسی قیمت محصولات در فروشگاه‌ها</p>
+    </div>
+
+    <div class="benefit-item">
+        <span>🔄</span>
+        <strong>اطلاعات به‌روز</strong>
+        <p>دسترسی به اطلاعات جدید محصولات</p>
+    </div>
+
+    <div class="benefit-item">
+        <span>⭐</span>
+        <strong>انتخاب آگاهانه</strong>
+        <p>خرید بهتر با اطلاعات کامل‌تر</p>
+    </div>
+
+</section>
+        <footer class="main-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+
+         <h2>دیدبان <span>DIDBAN</span></h2>
+            <p>
+                قبل از خرید، مقایسه کن.
+                دیدبان همراه هوشمند انتخاب بهتر شماست.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>دسترسی سریع</h3>
+            <a href="/">صفحه اصلی</a>
+            <a href="#categories">دسته‌بندی محصولات</a>
+            <a href="#shops">فروشگاه‌ها</a>
+            <a href="#offers">پیشنهادهای ویژه</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>راهنمای دیدبان</h3>
+            <a href="#">درباره ما</a>
+            <a href="#">تماس با ما</a>
+            <a href="#">قوانین و مقررات</a>
+            <a href="#">پشتیبانی</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© تمامی حقوق برای دیدبان محفوظ است.</span>
+        <span>DIDBAN | SMART SHOPPING</span>
+    </div>
+
+</footer>
+    </div>
+
+
+
+<style>
+
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #a9bfd2;
+    text-decoration: none;
+    font-family: inherit;
+
+}
+
+.nav-item span {
+    font-size: 25px;
+}
+
+.nav-item small {
+    font-size: 12px;
+}
+
+.nav-item.active {
+    color: #35ded8;
+    text-shadow: 0 0 12px rgba(53, 222, 216, 0.5);
+}
+
+body {
+    padding-bottom: 90px;
+}
+</style>
+{% include 'products/bottom_nav.html' %}
+</body>
+</html>
